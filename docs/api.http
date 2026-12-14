@@ -1,0 +1,69 @@
+### أمثلة نداءات تسعيرة API — تعمل مباشرة مع إضافة REST Client في VS Code
+### الخدمة الافتراضية: http://localhost:3001
+
+### فحص الحيوية (خارج بادئة v1)
+GET http://localhost:3001/health
+
+### دليل الثوابت: الأسواق والمدن والسلع والعملات
+GET http://localhost:3001/v1/meta
+
+### أحدث أسعار الصرف في كل الأسواق
+GET http://localhost:3001/v1/rates/latest
+
+### أحدث أسعار الصرف في سوق عدن فقط
+GET http://localhost:3001/v1/rates/latest?market=ADEN
+
+### سجل الدولار مقابل الريال في صنعاء خلال 30 يومًا
+GET http://localhost:3001/v1/rates/history?market=SANAA&base=USD&quote=YER&days=30
+
+### أحدث أسعار الذهب والوقود
+GET http://localhost:3001/v1/prices/latest
+GET http://localhost:3001/v1/prices/latest?category=GOLD&city=SANAA
+
+### تحويل 100 دولار إلى ريال يمني بسوق صنعاء
+GET http://localhost:3001/v1/convert?amount=100&from=USD&to=YER&market=SANAA
+
+### إرسال تقرير مجتمعي (قيد المراجعة)
+POST http://localhost:3001/v1/reports
+Content-Type: application/json
+
+{
+  "type": "RATE",
+  "payload": { "market": "SANAA", "base": "USD", "quote": "YER", "buy": 530, "sell": 532 },
+  "submitter": { "name": "أبو محمد", "contact": "wa.me/9677xxxxxxx" }
+}
+
+### استلام مباشر من شريك موثوق (بمفتاح API)
+POST http://localhost:3001/v1/reports/ingest
+Content-Type: application/json
+X-API-Key: tsr_your_partner_key_here
+
+{
+  "type": "PRICE",
+  "payload": { "commodity": "GOLD_21", "city": "ADEN", "amount": 214000 }
+}
+
+### التقارير قيد المراجعة (لوحة الإدارة)
+GET http://localhost:3001/v1/admin/reports?status=PENDING
+Authorization: Bearer change-me-to-a-long-random-string
+
+### الموافقة على تقرير
+POST http://localhost:3001/v1/admin/reports/REPORT_ID/approve
+Authorization: Bearer change-me-to-a-long-random-string
+Content-Type: application/json
+
+{ "note": "تم التحقق" }
+
+### رفض تقرير (الملاحظة إلزامية)
+POST http://localhost:3001/v1/admin/reports/REPORT_ID/reject
+Authorization: Bearer change-me-to-a-long-random-string
+Content-Type: application/json
+
+{ "note": "السعر غير دقيق" }
+
+### إصدار مفتاح شريك جديد — المفتاح يظهر مرة واحدة فقط
+POST http://localhost:3001/v1/admin/api-keys
+Authorization: Bearer change-me-to-a-long-random-string
+Content-Type: application/json
+
+{ "label": "صراف شمسة" }

@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PERSISTENCE: sqlite
+      DB_PATH: ./data/taseerah.db
+      SEED_DEMO: "true"
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?يجب تعيين ADMIN_TOKEN في ملف .env قبل التشغيل}
+    volumes:
+      - taseerah-data:/app/apps/api/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  taseerah-data:
