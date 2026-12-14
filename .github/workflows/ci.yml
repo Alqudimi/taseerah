@@ -20,7 +20,10 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+
+      - name: Build shared contracts package
+        run: npm run build -w packages/shared
 
       - name: Lint
         run: npm run lint
